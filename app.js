@@ -472,7 +472,7 @@
     }
     window.speechSynthesis.cancel();
     var u = new SpeechSynthesisUtterance(text);
-    u.lang = 'ru-RU';
+    u.lang = 'ru-RU'; u.pitch = 2.0; u.rate = 1.3;
     var voices = window.speechSynthesis.getVoices();
     for (var i = 0; i < voices.length; i++) {
       if (voices[i].lang && voices[i].lang.toLowerCase().indexOf('ru') === 0) {
