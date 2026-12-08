@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Гид иностранного студента ЯГТУ: карта, контакты, фразы и документы.">
+  <meta name="theme-color" content="#1f6fb2">
+  <title>Гид иностранного студента ЯГТУ</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231f6fb2'/%3E%3Cpath d='M32 12l18 10v20L32 52 14 42V22z' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <div class="brand-icon">ЯГТУ</div>
+      <div>
+        <h1 id="app-title">Гид иностранного студента ЯГТУ</h1>
+        <p id="app-subtitle">Ярославский государственный технический университет</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <label class="lang-label" for="language-select">Язык</label>
+      <select id="language-select" aria-label="Язык">
+        <option value="ru">Русский</option>
+        <option value="en">English</option>
+      </select>
+    </div>
+  </header>
+
+  <nav id="main-nav" class="bottom-nav" aria-label="Основная навигация">
+    <button class="nav-btn active" data-section="map" type="button">
+      <span class="nav-icon" aria-hidden="true">🗺️</span>
+      <span class="nav-text">Карта</span>
+    </button>
+    <button class="nav-btn" data-section="contact" type="button">
+      <span class="nav-icon" aria-hidden="true">📞</span>
+      <span class="nav-text">Связь</span>
+    </button>
+    <button class="nav-btn" data-section="phrases" type="button">
+      <span class="nav-icon" aria-hidden="true">💬</span>
+      <span class="nav-text">Фразы</span>
+    </button>
+    <button class="nav-btn" data-section="docs" type="button">
+      <span class="nav-icon" aria-hidden="true">📄</span>
+      <span class="nav-text">Документы</span>
+    </button>
+  </nav>
+
+  <main id="app">
+    <!-- КАРТА -->
+    <section id="map-section" class="section active" aria-labelledby="map-heading">
+      <h2 id="map-heading" class="visually-hidden">Карта</h2>
+      <div class="map-layout">
+        <aside class="map-sidebar" id="map-sidebar">
+          <div class="sidebar-head">
+            <h3 id="places-title">Места</h3>
+            <button id="close-sidebar" class="icon-btn" type="button" aria-label="Закрыть список">✕</button>
+          </div>
+          <input id="map-search" class="search-input" type="search" placeholder="Поиск" aria-label="Поиск">
+          <div id="category-filters" class="category-filters" role="group" aria-label="Фильтры"></div>
+          <div id="places-list" class="places-list" role="list"></div>
+        </aside>
+        <div class="map-container">
+          <div id="map" class="map"></div>
+          <button id="show-sidebar" class="show-sidebar-btn" type="button">Список</button>
+          <div id="map-panel" class="map-panel" hidden>
+            <button id="panel-close" class="icon-btn panel-close" type="button" aria-label="Закрыть">✕</button>
+            <div id="panel-content"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- СВЯЗЬ -->
+    <section id="contact-section" class="section" aria-labelledby="contact-heading">
+      <div class="page-container">
+        <h2 id="contact-heading">Связь</h2>
+        <div class="cards contact-grid">
+          <article class="card contact-card">
+            <h3 id="contact-title">Управление международной деятельности</h3>
+            <p id="contact-address" class="contact-line">Московский проспект, 88, каб. Г-216</p>
+            <p id="contact-phone" class="contact-line">+7 (4852) 44-66-05</p>
+            <p id="contact-email" class="contact-line">balaleikinada@ystu.ru</p>
+            <p id="contact-hours" class="contact-line">Пн–Пт: 09:00–17:00</p>
+            <div class="button-row">
+              <a id="call-btn" class="btn primary" href="tel:+74852446605">Позвонить</a>
+              <a id="email-btn" class="btn secondary" href="mailto:balaleikinada@ystu.ru">Написать</a>
+              <button id="copy-btn" class="btn ghost" type="button">Скопировать</button>
+            </div>
+            <p class="checked-line" id="contact-checked">Проверено: 2026-12-08</p>
+          </article>
+          <article class="card emergency-card">
+            <h3 id="emergency-title">Единый номер экстренных служб</h3>
+            <p class="emergency-number">112</p>
+            <a class="btn emergency-btn" href="tel:112">112</a>
+            <p id="emergency-note">Пожарная охрана, полиция, скорая помощь, газовая служба.</p>
+          </article>
+          <article class="card registration-card">
+            <h3 id="reg-title">Регистрация после заселения</h3>
+            <p id="reg-address" class="contact-line">Главный корпус, каб. Г-103 (Управление по безопасности)</p>
+            <p id="reg-phone" class="contact-line">+7 (4852) 40-21-65</p>
+            <p id="reg-note" class="contact-line">После заселения сдайте паспорт для оформления временной регистрации.</p>
+            <div class="button-row">
+              <a id="reg-call" class="btn primary" href="tel:+74852402165">Позвонить</a>
+            </div>
+            <p class="checked-line" id="reg-checked">Проверено: 2026-12-08</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ФРАЗЫ -->
+    <section id="phrases-section" class="section" aria-labelledby="phrases-heading">
+      <div class="page-container">
+        <h2 id="phrases-heading">Фразы</h2>
+        <div id="phrase-tabs" class="phrase-tabs" role="tablist"></div>
+        <div id="phrase-list" class="cards phrase-grid"></div>
+      </div>
+    </section>
+
+    <!-- ДОКУМЕНТЫ -->
+    <section id="docs-section" class="section" aria-labelledby="docs-heading">
+      <div class="page-container">
+        <h2 id="docs-heading">Документы</h2>
+        <div id="docs-list" class="cards docs-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH" crossorigin="anonymous"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
