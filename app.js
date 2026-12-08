@@ -348,14 +348,13 @@
     } else {
       panel.classList.add('sheet');
     }
-    if (routeLayer) removeRoute();
   }
 
   /* ---------------- Маршрут ---------------- */
   function buildRoute(id) {
     var p = MAP_POINTS.filter(function (p) { return p.id === id; })[0];
     if (!p || !map) return;
-    if (routeLayer) { map.removeLayer(routeLayer); routeLayer = null; }
+    removeRoute();
     showToast(ui('loadingRoute'));
     getDestination().then(function (dest) {
       if (!dest) {
@@ -387,7 +386,14 @@
   }
 
   function removeRoute() {
-    if (routeLayer) { map.removeLayer(routeLayer); routeLayer = null; }
+    if (routeLayer) {
+      map.removeLayer(routeLayer);
+      routeLayer = null;
+    }
+    if (startMarker) {
+      map.removeLayer(startMarker);
+      startMarker = null;
+    }
   }
 
   function getDestination() {

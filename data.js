@@ -18,7 +18,7 @@ const APP_INFO = {
     ru: "Московский проспект, 88",
     en: "Moskovsky prospekt, 88"
   },
-  mainCoords: [57.5872, 39.8550], // Parking side
+  mainCoords: [57.5873, 39.8558], // Parking side
   lastChecked: "2026-12-08"
 };
 
